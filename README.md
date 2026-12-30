@@ -62,6 +62,7 @@ npm run dev
 | Charts | Recharts |
 | AI Engine | NVIDIA NIM API (Llama 3.2 11B Vision & Llama 3.1 8B Instruct) |
 | State | Zustand + localStorage |
+| Auth & Backend | Firebase + Firebase Admin SDK |
 | Icons | Lucide React |
 
 ---
@@ -72,21 +73,35 @@ npm run dev
 src/
 ├── app/
 │   ├── page.tsx              # Cinematic landing page
+│   ├── layout.tsx            # Root layout
+│   ├── globals.css           # Global styles
 │   ├── auth/page.tsx         # Authentication
 │   ├── onboarding/page.tsx   # 5-step scan wizard
 │   ├── dashboard/
 │   │   ├── page.tsx          # Health dashboard
+│   │   ├── layout.tsx        # Dashboard layout
 │   │   ├── coach/page.tsx    # AI coach
 │   │   └── report/page.tsx   # Weekly report
 │   └── api/
-│       ├── analyze/route.ts  # Wellness analysis
+│       ├── analyze/
+│       │   ├── route.ts            # Wellness analysis
+│       │   ├── face/route.ts       # Facial analysis
+│       │   ├── voice/route.ts      # Voice analysis
+│       │   └── multimodal/route.ts # Multi-modal synthesis
 │       └── chat/route.ts     # AI coach chat
 ├── components/
 │   ├── ui/                   # ShadCN components
 │   └── lifelens/             # Custom components
+│       ├── animated-counter.tsx
+│       ├── demo-toggle.tsx
+│       ├── disclaimer-banner.tsx
+│       ├── glass-card.tsx
+│       └── particle-background.tsx
 └── lib/
     ├── store.ts              # Zustand state
     ├── ai-engine.ts          # Multi-modal AI
+    ├── firebase.ts           # Firebase client
+    ├── firebase-admin.ts     # Firebase Admin SDK
     ├── mock-data.ts          # Realistic demo data
     ├── types.ts              # TypeScript types
     ├── gamification.ts       # XP/Level system
